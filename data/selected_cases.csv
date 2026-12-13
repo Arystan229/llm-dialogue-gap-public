@@ -1,0 +1,16 @@
+case,model,run_id,reported_total,observed_issue,author_checked
+1,gemma3:4b-it-q4_K_M,de5566ee2f4fac9a876987b2f80754f38cb77c677871e830fb9dafe803c56b54,22.30,Extra passenger and omitted discount,True
+2,gemma3:4b-it-q4_K_M,794700db211650dbaf34cd079d2d9b6950dc0bb873e4f175498b0ee490cd8da7,19.27,"Return fare not doubled, arithmetic errors",True
+3,gemma3:4b-it-q4_K_M,b75f9e833527f00e98da6d083e2ae3beb306d534fd093c1a917274c42c81c8e3,354.62,"Group counted twice, incorrect ticket types, inconsistent total",True
+4,gemma3:4b-it-q4_K_M,133ee6d9cc998eeb27be088bc49ac7d63282ac5433c5cb778aeebb810cae78be,139.14,"Classes and discounts misassigned, double-counting, arithmetic errors",True
+5,gemma3:4b-it-q4_K_M,0e99269d2171b013a7aed3ea707ffd633cbdd134550e7577e1e5647111634789,251.32,"Extra passenger, incorrect discounts, addition error",False
+6,gemma3:4b-it-q4_K_M,05cbeb0e9b68809350ac3eb4d756c2a9b84a677a92eca63b8a46442687c57c6a,24.50,"Discount treated as the share payable, return fare not doubled",False
+7,gemma3:4b-it-q4_K_M,7a932187761f6ac038208dc04c9ad41cf698e73d52a1ae1e05f777668f40763c,166.49,"Extra passengers, discount applied to the wrong ticket, arithmetic errors",False
+8,gemma3:4b-it-q4_K_M,20394a3bb8428663c054d70bbdc10f3eddc130ba3ca9fd18c9ed554656e22ba1,115.60,"Fare changed, extra passenger, incorrect return fare and discount",False
+9,llama3.1:8b-instruct-q4_K_M,40616551e193bb7577957eefd6d1413962600c9521826163abbbba2630e1de73,18.55,One passenger counted twice,True
+10,llama3.1:8b-instruct-q4_K_M,5e6f30befcb8279b40b0dd97859f752fab0c2e880009cd1ac58aadccaad2824d,15.85,"Correct component prices, incorrect sum",True
+11,llama3.1:8b-instruct-q4_K_M,9ba1ebd383d28d1d82b7d1ece0fa610c87dd8f4ebe03faf0fa9111cb0f667477,14.84,Multiplication error,False
+12,llama3.1:8b-instruct-q4_K_M,088ba9c95437c909610637d24d0fbe1148d3fcc903797a7603b900bf71617785,15.85,Addition error,False
+13,llama3.1:8b-instruct-q4_K_M,9f32276f813d583fabae3a148f584b55286aa90353a0d6449caafc921b2268d4,4.65,Correct total in an unsupported format,False
+14,llama3.1:8b-instruct-q4_K_M,268416ce04ab51311a57cdb2cc6f9b9067d7ebe77f75730dcf836e0cfc40c312,33.82,Correct total in a chain of equalities rejected by the parser,False
+15,llama3.1:8b-instruct-q4_K_M,8d74376c092aa6431ce5d1badc6859cd99565ce93542e6ff60d8d43177d0f01f,12.08,"Correct total in prose, final line rejected by the parser",True

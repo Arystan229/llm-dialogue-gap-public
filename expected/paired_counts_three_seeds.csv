@@ -1,0 +1,13 @@
+﻿model,prompting_strategy,n_distinct_tasks,n_seeds,n_task_seed_pairs,both_correct,isolated_only_correct,dialogue_only_correct,both_incorrect,gap_pp
+qwen3:4b-q4_K_M,zero_shot_direct,30,3,90,12,28,3,47,27.77777777777778
+qwen3:4b-q4_K_M,zero_shot_cot,30,3,90,18,33,4,35,32.22222222222222
+qwen3:4b-q4_K_M,few_shot_direct,30,3,90,15,20,23,32,-3.3333333333333335
+qwen3:4b-q4_K_M,few_shot_cot,30,3,90,48,20,5,17,16.666666666666668
+llama3.1:8b-instruct-q4_K_M,zero_shot_direct,30,3,90,8,13,9,60,4.444444444444445
+llama3.1:8b-instruct-q4_K_M,zero_shot_cot,30,3,90,7,15,10,58,5.555555555555555
+llama3.1:8b-instruct-q4_K_M,few_shot_direct,30,3,90,12,12,9,57,3.3333333333333335
+llama3.1:8b-instruct-q4_K_M,few_shot_cot,30,3,90,16,13,10,51,3.3333333333333335
+gemma3:4b-it-q4_K_M,zero_shot_direct,30,3,90,2,13,5,70,8.88888888888889
+gemma3:4b-it-q4_K_M,zero_shot_cot,30,3,90,4,9,10,67,-1.1111111111111112
+gemma3:4b-it-q4_K_M,few_shot_direct,30,3,90,0,8,4,78,4.444444444444445
+gemma3:4b-it-q4_K_M,few_shot_cot,30,3,90,2,7,4,77,3.3333333333333335

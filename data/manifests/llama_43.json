@@ -1,0 +1,32 @@
+{
+  "protocol": "multiseed_extension_v1",
+  "model": "llama3.1:8b-instruct-q4_K_M",
+  "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": 43,
+    "num_ctx": 8192,
+    "num_predict": 1024
+  },
+  "think": "omitted",
+  "ollama_version": {
+    "version": "0.40.3"
+  },
+  "model_template": "{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>\n{{- if .System }}\n\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\nCutting Knowledge Date: December 2023\n\nWhen you receive a tool call response, use the output to format an answer to the orginal user question.\n\nYou are a helpful assistant with tool calling capabilities.\n{{- end }}<|eot_id|>\n{{- end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\n{{- if eq .Role \"user\" }}<|start_header_id|>user<|end_header_id|>\n{{- if and $.Tools $last }}\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}. Do not use variables.\n\n{{ range $.Tools }}\n{{- . }}\n{{ end }}\nQuestion: {{ .Content }}<|eot_id|>\n{{- else }}\n\n{{ .Content }}<|eot_id|>\n{{- end }}{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\n\n{{ end }}\n{{- else if eq .Role \"assistant\" }}<|start_header_id|>assistant<|end_header_id|>\n{{- if .ToolCalls }}\n{{ range .ToolCalls }}\n{\"name\": \"{{ .Function.Name }}\", \"parameters\": {{ .Function.Arguments }}}{{ end }}\n{{- else }}\n\n{{ .Content }}\n{{- end }}{{ if not $last }}<|eot_id|>{{ end }}\n{{- else if eq .Role \"tool\" }}<|start_header_id|>ipython<|end_header_id|>\n\n{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>\n\n{{ end }}\n{{- end }}\n{{- end }}",
+  "extension_code_hash": "fedfda991ed51964b256bc79326cf3f10664969b56bf1635a6e492461813d3e7",
+  "source_hashes": {
+    "run_experiment.py": "db55f56431caad1530ded15d8a90df406cace50a29f1ed32217f9057fc98610e",
+    "baseline_hashes.json": "126136bd76dc0ce4234228db482035ff1efec93a8d40cd41fad70b1cb9fe518f",
+    "baseline/manifest.json": "cdd6c6adeb355e743f94eb7a59a98a8ff2c43730641b4ce4947168e1eb333b3c",
+    "baseline/prompts.json": "1b8000b9586eb1e0dabf7963656f7e66adad9863af4c12acb8e4077a4d931dd3",
+    "baseline/experiment_v4_fixed.py": "38b8dcad8e02fd4cb906bab81257252f4db62f9f4e0c392b887caa562758053d",
+    "baseline/master_qwen.csv": "34b3c0530cec8837fde9c52ed32364c650a1013dec32686b198fcbc14bf9f6cf",
+    "runs/llama/manifest.json": "6e3986af05e0e3e59f92b489e836d0aadef7b53224d10e2678bdad745f5ca351",
+    "runs/gemma/manifest.json": "172045a565d64280058d2548aff7026d1c4ea8db4e953461a15bb13032dbebe0",
+    "analysis/combined_master.csv": "1a3b9e7489df492595af4479a205317865126dfccb8713260a2510c50c4d4b3b"
+  }
+}

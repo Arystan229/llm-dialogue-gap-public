@@ -1,0 +1,16 @@
+case,task_id,model,strategy_setting,reference_gbp,model_gbp,qwen_gbp,observed_issue
+1,1,Gemma,ZSD / I,14.85,22.30,14.85,Extra passenger and omitted discount
+2,4,Gemma,ZSD / D,25.69,19.27,50.67,"Return fare not doubled, arithmetic errors"
+3,8,Gemma,ZSC / I,269.74,354.62,386.94,"Group counted twice, incorrect ticket types, inconsistent total"
+4,12,Gemma,ZSC / D,147.06,139.14,194.94,"Classes and discounts misassigned, double-counting, arithmetic errors"
+5,16,Gemma,FSD / I,205.54,251.32,205.54,"Extra passenger, incorrect discounts, addition error"
+6,20,Gemma,FSD / D,26.00,24.50,36.00,"Discount treated as the share payable, return fare not doubled"
+7,24,Gemma,FSC / I,124.96,166.49,124.96,"Extra passengers, discount applied to the wrong ticket, arithmetic errors"
+8,28,Gemma,FSC / D,117.60,115.60,117.60,"Fare changed, extra passenger, incorrect return fare and discount"
+9,1,Llama,ZSC / I,14.85,18.55,14.85,One passenger counted twice
+10,1,Llama,ZSC / D,14.85,15.85,18.55,"Correct component prices, incorrect sum"
+11,1,Llama,FSC / I,14.85,14.84,18.55,Multiplication error
+12,1,Llama,FSC / D,14.85,15.85,18.55,Addition error
+13,5,Llama,FSD / D,4.65,4.65,9.30,Correct total in an unsupported format
+14,6,Llama,FSD / I,33.82,33.82,26.70,Correct total in a chain of equalities rejected by the parser
+15,19,Llama,ZSD / I,12.08,12.08,12.08,"Correct total in prose, final line rejected by the parser"

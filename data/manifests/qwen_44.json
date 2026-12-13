@@ -1,0 +1,32 @@
+{
+  "protocol": "multiseed_extension_v1",
+  "model": "qwen3:4b-q4_K_M",
+  "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+  "options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": 44,
+    "num_ctx": 8192,
+    "num_predict": 1024
+  },
+  "think": false,
+  "ollama_version": {
+    "version": "0.40.3"
+  },
+  "model_template": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}",
+  "extension_code_hash": "fedfda991ed51964b256bc79326cf3f10664969b56bf1635a6e492461813d3e7",
+  "source_hashes": {
+    "run_experiment.py": "db55f56431caad1530ded15d8a90df406cace50a29f1ed32217f9057fc98610e",
+    "baseline_hashes.json": "126136bd76dc0ce4234228db482035ff1efec93a8d40cd41fad70b1cb9fe518f",
+    "baseline/manifest.json": "cdd6c6adeb355e743f94eb7a59a98a8ff2c43730641b4ce4947168e1eb333b3c",
+    "baseline/prompts.json": "1b8000b9586eb1e0dabf7963656f7e66adad9863af4c12acb8e4077a4d931dd3",
+    "baseline/experiment_v4_fixed.py": "38b8dcad8e02fd4cb906bab81257252f4db62f9f4e0c392b887caa562758053d",
+    "baseline/master_qwen.csv": "34b3c0530cec8837fde9c52ed32364c650a1013dec32686b198fcbc14bf9f6cf",
+    "runs/llama/manifest.json": "6e3986af05e0e3e59f92b489e836d0aadef7b53224d10e2678bdad745f5ca351",
+    "runs/gemma/manifest.json": "172045a565d64280058d2548aff7026d1c4ea8db4e953461a15bb13032dbebe0",
+    "analysis/combined_master.csv": "1a3b9e7489df492595af4479a205317865126dfccb8713260a2510c50c4d4b3b"
+  }
+}

@@ -1,0 +1,3 @@
+# Preserve byte-level hashes of the archived experiment on all platforms.
+* -text
+*.png binary

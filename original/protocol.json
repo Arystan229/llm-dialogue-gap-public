@@ -1,0 +1,48 @@
+{
+  "protocol": "multiseed_extension_v1",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "new_seeds": [
+    43,
+    44
+  ],
+  "models": {
+    "qwen": "qwen3:4b-q4_K_M",
+    "llama": "llama3.1:8b-instruct-q4_K_M",
+    "gemma": "gemma3:4b-it-q4_K_M"
+  },
+  "planned_new": 1440,
+  "planned_total": 2160,
+  "n_distinct_tasks": 30,
+  "source_hashes": {
+    "run_experiment.py": "db55f56431caad1530ded15d8a90df406cace50a29f1ed32217f9057fc98610e",
+    "baseline_hashes.json": "126136bd76dc0ce4234228db482035ff1efec93a8d40cd41fad70b1cb9fe518f",
+    "baseline/manifest.json": "cdd6c6adeb355e743f94eb7a59a98a8ff2c43730641b4ce4947168e1eb333b3c",
+    "baseline/prompts.json": "1b8000b9586eb1e0dabf7963656f7e66adad9863af4c12acb8e4077a4d931dd3",
+    "baseline/experiment_v4_fixed.py": "38b8dcad8e02fd4cb906bab81257252f4db62f9f4e0c392b887caa562758053d",
+    "baseline/master_qwen.csv": "34b3c0530cec8837fde9c52ed32364c650a1013dec32686b198fcbc14bf9f6cf",
+    "runs/llama/manifest.json": "6e3986af05e0e3e59f92b489e836d0aadef7b53224d10e2678bdad745f5ca351",
+    "runs/gemma/manifest.json": "172045a565d64280058d2548aff7026d1c4ea8db4e953461a15bb13032dbebe0",
+    "analysis/combined_master.csv": "1a3b9e7489df492595af4479a205317865126dfccb8713260a2510c50c4d4b3b"
+  },
+  "extension_code_hash": "fedfda991ed51964b256bc79326cf3f10664969b56bf1635a6e492461813d3e7",
+  "options_except_seed": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "num_ctx": 8192,
+    "num_predict": 1024
+  },
+  "policy": "fixed_budget_1024_truncation_failure_amendment_2026-10-23",
+  "selection": "All tasks and conditions for every seed. No best-seed selection.",
+  "timing": "Extension chosen after viewing seed 42 results. New seeds fixed before new generation.",
+  "interface": "All new seeds use Ollama REST. Qwen think=False; Llama/Gemma omit think.",
+  "environment_policy": "Ollama version, model digest, template and options fixed. Python version logged per invocation.",
+  "analysis": "Report each seed, mean and sample SD across 3 seeds; do not treat repeated tasks as independent.",
+  "recorded_utc": "2026-10-24T15:10:55.181437+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "analysis": "exploratory_task_block_percentile_bootstrap",
+  "data_sha256": "788eac619227cde94eba04a2a90bd9848646b9085b72a2a11ca90871c982e5d8",
+  "review_sha256": "3a1337a4526b25eb0d8af171e13e2383745473439615ac1977da1380944bb551",
+  "sampling_unit": "task_id: all models, settings, strategies and seeds travel together",
+  "n_distinct_tasks": 30,
+  "observed_seeds": [
+    42,
+    43,
+    44
+  ],
+  "seeds_treated_as_fixed": true,
+  "n_bootstrap": 100000,
+  "analysis_rng_seed": 20261025,
+  "interval": "pointwise central 95% percentile, numpy linear quantile",
+  "estimand": "mean accuracy/gap/delta over the three observed seeds and empirical tasks",
+  "warning": "First 30 tasks nonrandom. Conditional exploratory intervals, not population guarantees or joint task-and-seed uncertainty. No multiplicity adjustment or hypothesis tests.",
+  "sensitivity": "Separate manual-format recovery only for explicitly correct completed finals in reviewed flagged cases. Primary unchanged.",
+  "timing": "Analysis method chosen after viewing initial results; saved before this bootstrap calculation.",
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.14",
+  "recorded_utc": "2026-10-24T20:08:11.150525+00:00"
+}

@@ -1,0 +1,90 @@
+{
+  "protocol": "crossmodel_local_v1_2026-10-23",
+  "model": "gemma3:4b-it-q4_K_M",
+  "model_digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "options": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 1024
+  },
+  "think_parameter": "omitted: ordinary instruct model",
+  "ollama_version": {
+    "version": "0.40.3"
+  },
+  "python_version": "3.13.16",
+  "code_sha256": "db55f56431caad1530ded15d8a90df406cace50a29f1ed32217f9057fc98610e",
+  "baseline_hashes": {
+    "experiment_v4_fixed.py": "38b8dcad8e02fd4cb906bab81257252f4db62f9f4e0c392b887caa562758053d",
+    "manifest.json": "cdd6c6adeb355e743f94eb7a59a98a8ff2c43730641b4ce4947168e1eb333b3c",
+    "prompts.json": "1b8000b9586eb1e0dabf7963656f7e66adad9863af4c12acb8e4077a4d931dd3",
+    "master_qwen.csv": "34b3c0530cec8837fde9c52ed32364c650a1013dec32686b198fcbc14bf9f6cf"
+  },
+  "model_template": "{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 }}\n{{- if or (eq .Role \"user\") (eq .Role \"system\") }}<start_of_turn>user\n{{ .Content }}<end_of_turn>\n{{ if $last }}<start_of_turn>model\n{{ end }}\n{{- else if eq .Role \"assistant\" }}<start_of_turn>model\n{{ .Content }}{{ if not $last }}<end_of_turn>\n{{ end }}\n{{- end }}\n{{- end }}",
+  "model_parameters": "temperature                    1\ntop_k                          64\ntop_p                          0.95\nstop                           \"<end_of_turn>\"",
+  "model_details": {
+    "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+    "format": "gguf",
+    "family": "gemma3",
+    "families": [
+      "gemma3",
+      "clip"
+    ],
+    "parameter_size": "3.9B",
+    "quantization_level": "Q4_K_M",
+    "runner": "llamacpp"
+  },
+  "model_capabilities": [
+    "completion",
+    "vision"
+  ],
+  "model_info": {
+    "gemma3.attention.head_count": 8,
+    "gemma3.attention.head_count_kv": 4,
+    "gemma3.attention.key_length": 256,
+    "gemma3.attention.layer_norm_rms_epsilon": 1e-06,
+    "gemma3.attention.sliding_window": 1024,
+    "gemma3.attention.value_length": 256,
+    "gemma3.block_count": 34,
+    "gemma3.context_length": 131072,
+    "gemma3.embedding_length": 2560,
+    "gemma3.feed_forward_length": 10240,
+    "gemma3.rope.freq_base": 1000000,
+    "gemma3.rope.scaling.factor": 8,
+    "gemma3.rope.scaling.type": "linear",
+    "general.architecture": "gemma3",
+    "general.file_type": 15,
+    "general.parameter_count": 3880101888,
+    "general.quantization_version": 2,
+    "tokenizer.ggml.add_bos_token": true,
+    "tokenizer.ggml.add_eos_token": false,
+    "tokenizer.ggml.add_padding_token": false,
+    "tokenizer.ggml.add_unknown_token": false,
+    "tokenizer.ggml.bos_token_id": 2,
+    "tokenizer.ggml.eos_token_id": 1,
+    "tokenizer.ggml.eos_token_ids": [
+      1,
+      106
+    ],
+    "tokenizer.ggml.merges": [],
+    "tokenizer.ggml.model": "llama",
+    "tokenizer.ggml.padding_token_id": 0,
+    "tokenizer.ggml.pre": "default",
+    "tokenizer.ggml.scores": [],
+    "tokenizer.ggml.token_type": [],
+    "tokenizer.ggml.tokens": [],
+    "tokenizer.ggml.unknown_token_id": 3
+  },
+  "evaluation": "Decimal ROUND_HALF_UP to 0.01 for prediction and ground truth",
+  "system_role_note": "Native Gemma template serializes system content as a user turn; all original message contents and order are preserved.",
+  "limitations": [
+    "Different tokenizers, model sizes, training, and native chat templates.",
+    "Same token limits do not imply same text length or compute budget.",
+    "One generation per condition; non-random first 30 tasks; fixed seed."
+  ],
+  "outcome_policy": "fixed_budget_1024_truncation_failure_amendment_2026-10-23"
+}
