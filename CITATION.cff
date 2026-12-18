@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Automated LLM Evaluation Framework"
+type: software
+authors:
+  - family-names: Mukashev
+    given-names: Arystan
+    affiliation: "Secondary School No.10, Aktau"
+version: 1.0.0
+repository-code: "https://github.com/Arystan229/llm-dialogue-gap"
+keywords:
+  - large language models
+  - prompt engineering
+  - reproducibility

@@ -1,6 +1,61 @@
-# The Impact of Few-Shot Prompting on the Reasoning Gap Between Isolated and Dialogue Settings
+# Automated LLM Evaluation Framework
 
-Arystan Mukashev · 2026
+This repository lets you choose local Ollama chat models, BOULDER train-ticket tasks and generation seeds. Use [the frozen study](https://github.com/Arystan229/llm-dialogue-gap/tree/ddaac384816dbdeeae93a800a12677f56b47d0af) to review the original experiment. New runs go into separate folders. The paper's results remain below.
+
+## Start in Google Colab
+
+1. Download the repository ZIP using **Code → Download ZIP**. Keep it intact and extract a separate copy of [evaluate_colab.ipynb](evaluate_colab.ipynb).
+2. Upload that notebook to [Colab](https://colab.research.google.com/). Select a mode in the first cell, then **Runtime → Run all**. Upload the same ZIP when prompted.
+3. Use **Replay** to recalculate the study tables from saved answers. **Plan** previews the number of new requests. **Generate** downloads the [Ollama Linux package](https://docs.ollama.com/linux) and missing model weights into the runtime, then requests new responses. Check model licenses and runtime costs first.
+
+For a first generation, try a single local chat model, one task and one seed. That is eight requests. Additional tasks, models and seeds multiply the cost. The single-task run checks the pipeline and cannot measure task sampling uncertainty.
+
+## Start locally
+
+Use Python 3.12 and run these commands from the repository root. See the virtual environment instructions below.
+
+```sh
+python -m pip install -r requirements.txt
+python -m framework replay
+python -m framework plan --models qwen3:4b --tasks 2 --seeds 42 43
+```
+
+For live generation, start [Ollama](https://ollama.com/download) locally, install the desired chat models and use the exact tags printed by the first command. The example uses Qwen with thinking disabled. Omit `--no-think` to use the model default.
+
+```sh
+python -m framework models
+python -m framework run --name ticket_demo --models qwen3:4b --tasks 2 --seeds 42 43 --no-think qwen3:4b --max-new 1
+python -m framework run --name ticket_demo --models qwen3:4b --tasks 2 --seeds 42 43 --no-think qwen3:4b
+```
+
+Multiple models and nonconsecutive tasks work in the same run.
+
+```sh
+python -m framework run --name comparison --models qwen3:4b gemma3:4b --ids 5 31 99 --seeds 7 11 --no-think qwen3:4b
+python -m framework replay --name subset --models llama3.1:8b-instruct-q4_K_M --ids 1 4 19 --seeds 42
+```
+
+- `--tasks N` selects the first N tasks sequentially. `--ids` selects explicit IDs. Live runs support 0–99. Replay supports 0–29, the three archived tags and seeds 42–44.
+- Each task runs in both settings under all four strategies. Each model sees the same tasks and seeds. Live generation uses the [local chat API](https://docs.ollama.com/api/chat), the model's native template and the study sampling options. Model support for these options can vary.
+- `--max-tokens` defaults to 1024. Truncations and unparseable answers score zero. Check the counts in `metrics_by_seed.csv` before interpreting scores. A server or context error stops the run.
+- `--bootstrap` defaults to 100000 task-block draws. Use 0 to skip. `--analysis-seed` defaults to 20261025. The report omits Table 2 if there is only one task or bootstrapping is disabled.
+- `--max-new` pauses after the specified number of new responses. Resume in the same folder with the same configuration. Changed model digests, code or experimental settings require a new name. Run one process per experiment name.
+
+## Outputs and checks
+
+Open `experiments/<name>/`. The manifest, prompts and response records document the run. The report includes full-precision CSVs, paired outcomes, conditional percentile intervals and three figures in both PNG and PDF. `table_1.csv` reports mean accuracy and signed gaps, `table_2.csv` reports ΔGap intervals and `table_3.csv` reports paired counts. Only the original study analysis applies the archived qualitative annotations.
+
+The generic framework is scoped to the included BOULDER train-ticket tasks. Changing task domains requires a corresponding prompt builder, reference validator and scoring rule. Model tags alone cannot guarantee identical results on different systems. To run the archive regression and simulated generation tests, use `python -m unittest discover -s tests -v`.
+
+---
+
+## Can Structured Prompting Strategies Mitigate the Reasoning Performance Gap Between Isolated and Multi-Turn Dialogue Settings in Large Language Models?
+
+Arystan Mukashev · Secondary School No.10, Aktau · 2026
+
+Research mentor: Asset Omarov, undergraduate student, Mechanical and Aerospace Engineering, Nazarbayev University.
+
+**Manuscript:** DOI pending; add the registered preprint DOI here before the public release.
 
 This repository contains the prompts, 2,160 model responses, scoring code and analysis for a study of train-ticket pricing in [BOULDER](https://github.com/ivankartac/boulder). The main analysis runs on a CPU using saved responses. Generating new responses is optional.
 
@@ -10,7 +65,7 @@ This repository contains the prompts, 2,160 model responses, scoring code and an
 2. Open [Colab](https://colab.research.google.com/), select **File → Upload notebook** and choose the notebook.
 3. Choose **Runtime → Run all**. When prompted, upload the original repository ZIP. The notebook installs dependencies, runs the checks, displays the tables and figures, and downloads a ZIP of the results.
 
-No model weights, GitHub token or Drive connection are required for this workflow. Access to the private repository is required to download it from GitHub.
+No model weights, GitHub token or Drive connection are required for this workflow. Download the public repository ZIP after release.
 
 ## Reproduce locally
 
