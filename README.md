@@ -55,7 +55,8 @@ Arystan Mukashev · Secondary School No.10, Aktau · 2026
 
 Research mentor: Asset Omarov, undergraduate student, Mechanical and Aerospace Engineering, Nazarbayev University.
 
-**Manuscript:** DOI pending; add the registered preprint DOI here before the public release.
+**Preprint on Zenodo**  
+[Version 1.0, 18 December 2026](https://doi.org/10.5281/zenodo.25389561) · [All versions](https://doi.org/10.5281/zenodo.25389560)
 
 This repository contains the prompts, 2,160 model responses, scoring code and analysis for a study of train-ticket pricing in [BOULDER](https://github.com/ivankartac/boulder). The main analysis runs on a CPU using saved responses. Generating new responses is optional.
 
@@ -65,7 +66,7 @@ This repository contains the prompts, 2,160 model responses, scoring code and an
 2. Open [Colab](https://colab.research.google.com/), select **File → Upload notebook** and choose the notebook.
 3. Choose **Runtime → Run all**. When prompted, upload the original repository ZIP. The notebook installs dependencies, runs the checks, displays the tables and figures, and downloads a ZIP of the results.
 
-No model weights, GitHub token or Drive connection are required for this workflow. Download the public repository ZIP after release.
+No model weights, GitHub token or Drive connection are required for this workflow. If the repository is private, you need read access to download the ZIP from GitHub.
 
 ## Reproduce locally
 
