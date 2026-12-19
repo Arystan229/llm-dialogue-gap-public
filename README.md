@@ -1,10 +1,10 @@
 # Automated LLM Evaluation Framework
 
-This branch lets you choose local Ollama chat models, BOULDER train-ticket tasks and generation seeds. Use [the frozen study](https://github.com/Arystan229/llm-dialogue-gap/tree/ddaac384816dbdeeae93a800a12677f56b47d0af) to review the original experiment. New runs go into separate folders. The paper's results remain below.
+This branch lets you choose local Ollama chat models, BOULDER train-ticket tasks and generation seeds. Use [the frozen study](https://github.com/Arystan229/llm-dialogue-gap-public/tree/ddaac384816dbdeeae93a800a12677f56b47d0af) to review the original experiment. New runs go into separate folders. The paper's results remain below.
 
 ## Start in Google Colab
 
-1. Download the [configurable branch ZIP](https://github.com/Arystan229/llm-dialogue-gap/archive/refs/heads/configurable.zip). Keep it intact and extract a separate copy of [evaluate_colab.ipynb](evaluate_colab.ipynb).
+1. Download the [configurable branch ZIP](https://github.com/Arystan229/llm-dialogue-gap-public/archive/refs/heads/configurable.zip). Keep it intact and extract a separate copy of [evaluate_colab.ipynb](evaluate_colab.ipynb).
 2. Upload that notebook to [Colab](https://colab.research.google.com/). Select a mode in the first cell, then **Runtime → Run all**. Upload the same ZIP when prompted.
 3. Use **Replay** to recalculate the study tables from saved answers. **Plan** previews the number of new requests. **Generate** downloads the [Ollama Linux package](https://docs.ollama.com/linux) and missing model weights into the runtime, then requests new responses. Check model licenses and runtime costs first.
 
@@ -61,7 +61,7 @@ This repository contains the prompts, 2,160 model responses, scoring code and an
 2. Open [Colab](https://colab.research.google.com/), select **File → Upload notebook** and choose the notebook.
 3. Choose **Runtime → Run all**. When prompted, upload the original repository ZIP. The notebook installs dependencies, runs the checks, displays the tables and figures, and downloads a ZIP of the results.
 
-No model weights, GitHub token or Drive connection are required for this workflow. Access to the private repository is required to download it from GitHub.
+No model weights, GitHub token or Drive connection are required for this workflow.
 
 ## Reproduce locally
 
