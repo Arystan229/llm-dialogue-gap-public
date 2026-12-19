@@ -7,7 +7,7 @@ authors:
     given-names: Arystan
     affiliation: "Secondary School No.10, Aktau"
 version: 1.0.0
-repository-code: "https://github.com/Arystan229/llm-dialogue-gap"
+repository-code: "https://github.com/Arystan229/llm-dialogue-gap-public"
 keywords:
   - large language models
   - prompt engineering

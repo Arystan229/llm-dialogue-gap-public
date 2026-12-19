@@ -1,6 +1,6 @@
 # Automated LLM Evaluation Framework
 
-This repository lets you choose local Ollama chat models, BOULDER train-ticket tasks and generation seeds. Use [the frozen study](https://github.com/Arystan229/llm-dialogue-gap/tree/ddaac384816dbdeeae93a800a12677f56b47d0af) to review the original experiment. New runs go into separate folders. The paper's results remain below.
+This repository lets you choose local Ollama chat models, BOULDER train-ticket tasks and generation seeds. Use [the frozen study](https://github.com/Arystan229/llm-dialogue-gap-public/tree/ddaac384816dbdeeae93a800a12677f56b47d0af) to review the original experiment. New runs go into separate folders. The paper's results remain below.
 
 ## Start in Google Colab
 
@@ -66,7 +66,7 @@ This repository contains the prompts, 2,160 model responses, scoring code and an
 2. Open [Colab](https://colab.research.google.com/), select **File → Upload notebook** and choose the notebook.
 3. Choose **Runtime → Run all**. When prompted, upload the original repository ZIP. The notebook installs dependencies, runs the checks, displays the tables and figures, and downloads a ZIP of the results.
 
-No model weights, GitHub token or Drive connection are required for this workflow. If the repository is private, you need read access to download the ZIP from GitHub.
+No model weights, GitHub token or Drive connection are required for this workflow.
 
 ## Reproduce locally
 

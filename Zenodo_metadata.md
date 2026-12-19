@@ -1,4 +1,6 @@
-# Zenodo preprint metadata
+# Zenodo metadata worksheet
+
+For the published preprint, see [Zenodo version 1.0](https://doi.org/10.5281/zenodo.25389561). The following notes are the original submission worksheet.
 
 Title: Can Structured Prompting Strategies Mitigate the Reasoning Performance Gap Between Isolated and Multi-Turn Dialogue Settings in Large Language Models?
 
@@ -38,6 +40,6 @@ Version: 1.0.0
 
 Related works: preprint DOI (IsSupplementTo).
 
-Repository: https://github.com/Arystan229/llm-dialogue-gap (existing URL referenced by original README; verify ownership and visibility).
+Repository: https://github.com/Arystan229/llm-dialogue-gap-public
 
 Description: Python framework for evaluating isolated and multi-turn dialogue reasoning using four prompting strategies. Includes 2,160 archived responses, prompt configurations, scoring, paired analyses, conditional bootstrap intervals and reproducibility scripts.
